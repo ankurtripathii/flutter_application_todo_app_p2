@@ -70,8 +70,7 @@ class TodoService {
 
     int? newNotificationId;
     if (reminderAt != null) {
-      newNotificationId =
-          _notificationService.generateNotificationId(todoId);
+      newNotificationId = _notificationService.generateNotificationId(todoId);
       await _notificationService.scheduleNotification(
         id: newNotificationId,
         title: '⏰ Task Reminder',
