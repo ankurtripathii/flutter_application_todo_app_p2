@@ -83,7 +83,6 @@ class NotificationService {
         );
       }
     });
-
     // Handle FCM message tap when app is in background
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       // Navigate or handle as needed
