@@ -1,13 +1,17 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart';
 
 class TodoModel {
   final String id;
-  final String title;
-  final String description;
-  final bool isCompleted;
-  final String priority; // 'low', 'medium', 'high'
-  final DateTime createdAt;
-  final String userId;
+  String title;
+  String description;
+  bool isCompleted;
+  String priority;
+  DateTime createdAt;
+  String userId;
+  DateTime? reminderAt;
+  bool hasReminder;
+  int? notificationId;
 
   TodoModel({
     required this.id,
@@ -17,6 +21,9 @@ class TodoModel {
     required this.priority,
     required this.createdAt,
     required this.userId,
+    this.reminderAt,
+    this.hasReminder = false,
+    this.notificationId,
   });
 
   factory TodoModel.fromFirestore(DocumentSnapshot doc) {
@@ -29,6 +36,11 @@ class TodoModel {
       priority: data['priority'] ?? 'medium',
       createdAt: (data['createdAt'] as Timestamp).toDate(),
       userId: data['userId'] ?? '',
+      reminderAt: data['reminderAt'] != null
+          ? (data['reminderAt'] as Timestamp).toDate()
+          : null,
+      hasReminder: data['hasReminder'] ?? false,
+      notificationId: data['notificationId'],
     );
   }
 
@@ -40,23 +52,21 @@ class TodoModel {
       'priority': priority,
       'createdAt': Timestamp.fromDate(createdAt),
       'userId': userId,
+      'reminderAt':
+          reminderAt != null ? Timestamp.fromDate(reminderAt!) : null,
+      'hasReminder': hasReminder,
+      'notificationId': notificationId,
     };
   }
 
-  TodoModel copyWith({
-    String? title,
-    String? description,
-    bool? isCompleted,
-    String? priority,
-  }) {
-    return TodoModel(
-      id: id,
-      title: title ?? this.title,
-      description: description ?? this.description,
-      isCompleted: isCompleted ?? this.isCompleted,
-      priority: priority ?? this.priority,
-      createdAt: createdAt,
-      userId: userId,
-    );
+  Color get priorityColor {
+    switch (priority) {
+      case 'high':
+        return Colors.red;
+      case 'low':
+        return Colors.green;
+      default:
+        return Colors.orange;
+    }
   }
 }

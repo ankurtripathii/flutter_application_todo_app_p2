@@ -5,6 +5,7 @@ import '../services/auth_service.dart';
 import '../services/todo_service.dart';
 import '../widgets/todo_card.dart';
 import '../widgets/add_edit_todo_sheet.dart';
+import 'reminders_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final User user;
@@ -17,40 +18,23 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final _todoService = TodoService();
   final _authService = AuthService();
-  String _filter = 'all'; // 'all', 'active', 'completed'
+  String _filter = 'all';
 
-  void _openAddSheet() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (_) => AddEditTodoSheet(userId: widget.user.uid),
-    );
-  }
-
-  void _openEditSheet(TodoModel todo) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (_) => AddEditTodoSheet(userId: widget.user.uid, todo: todo),
-    );
-  }
-
-  Future<void> _signOut() async {
-    await _authService.signOut();
-  }
-
-  Future<void> _clearCompleted() async {
-    await _todoService.clearCompleted(widget.user.uid);
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Completed tasks cleared!')),
+  void _openAddSheet() => showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+        builder: (_) => AddEditTodoSheet(userId: widget.user.uid),
       );
-    }
-  }
+
+  void _openEditSheet(TodoModel todo) => showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+        builder: (_) => AddEditTodoSheet(userId: widget.user.uid, todo: todo),
+      );
 
   List<TodoModel> _applyFilter(List<TodoModel> todos) {
     switch (_filter) {
@@ -69,7 +53,6 @@ class _HomeScreenState extends State<HomeScreen> {
       backgroundColor: const Color(0xFFF8F8F8),
       body: SafeArea(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildHeader(),
             _buildFilterBar(),
@@ -83,19 +66,19 @@ class _HomeScreenState extends State<HomeScreen> {
                   if (snapshot.hasError) {
                     return Center(child: Text('Error: ${snapshot.error}'));
                   }
-                  final allTodos = snapshot.data ?? [];
-                  final filtered = _applyFilter(allTodos);
-                  final completedCount =
-                      allTodos.where((t) => t.isCompleted).length;
+                  final all = snapshot.data ?? [];
+                  final filtered = _applyFilter(all);
+                  final completed = all.where((t) => t.isCompleted).length;
+                  final withReminders = all.where((t) => t.hasReminder).length;
 
-                  if (allTodos.isEmpty) return _buildEmptyState();
+                  if (all.isEmpty) return _buildEmpty();
 
                   return Column(
                     children: [
-                      _buildStats(allTodos.length, completedCount),
+                      _buildStats(all.length, completed, withReminders, all),
                       Expanded(
                         child: filtered.isEmpty
-                            ? _buildFilterEmptyState()
+                            ? _buildFilterEmpty()
                             : ListView.builder(
                                 padding:
                                     const EdgeInsets.symmetric(horizontal: 16),
@@ -107,15 +90,18 @@ class _HomeScreenState extends State<HomeScreen> {
                                     onToggle: () => _todoService.toggleTodo(
                                         widget.user.uid,
                                         todo.id,
-                                        todo.isCompleted),
+                                        todo.isCompleted,
+                                        todo.notificationId),
                                     onEdit: () => _openEditSheet(todo),
                                     onDelete: () => _todoService.deleteTodo(
-                                        widget.user.uid, todo.id),
+                                        widget.user.uid,
+                                        todo.id,
+                                        todo.notificationId),
                                   );
                                 },
                               ),
                       ),
-                      if (completedCount > 0) _buildClearButton(completedCount),
+                      if (completed > 0) _buildClearRow(all, completed),
                     ],
                   );
                 },
@@ -137,8 +123,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildHeader() {
     final name =
         widget.user.displayName ?? widget.user.email?.split('@')[0] ?? 'User';
-    return Container(
-      padding: const EdgeInsets.fromLTRB(20, 20, 16, 16),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 20, 16, 8),
       child: Row(
         children: [
           Expanded(
@@ -155,20 +141,65 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
-          PopupMenuButton(
-            icon: widget.user.photoURL != null
-                ? CircleAvatar(
-                    backgroundImage: NetworkImage(widget.user.photoURL!),
-                    radius: 20)
-                : CircleAvatar(
-                    backgroundColor: Colors.deepPurple,
-                    radius: 20,
-                    child: Text(
-                      name[0].toUpperCase(),
-                      style: const TextStyle(
-                          color: Colors.white, fontWeight: FontWeight.bold),
+          // Reminders bell icon
+          StreamBuilder<List<TodoModel>>(
+            stream: _todoService.getTodosStream(widget.user.uid),
+            builder: (_, snapshot) {
+              final todos = snapshot.data ?? [];
+              final upcomingReminders = todos
+                  .where((t) =>
+                      t.hasReminder &&
+                      t.reminderAt != null &&
+                      t.reminderAt!.isAfter(DateTime.now()) &&
+                      !t.isCompleted)
+                  .length;
+              return Stack(
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.notifications_outlined,
+                        color: Colors.deepPurple),
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (_) => RemindersScreen(todos: todos)),
                     ),
                   ),
+                  if (upcomingReminders > 0)
+                    Positioned(
+                      right: 8,
+                      top: 8,
+                      child: Container(
+                        width: 16,
+                        height: 16,
+                        decoration: const BoxDecoration(
+                          color: Colors.red,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Center(
+                          child: Text(
+                            '$upcomingReminders',
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+          PopupMenuButton(
+            icon: CircleAvatar(
+              backgroundColor: Colors.deepPurple,
+              radius: 18,
+              child: Text(
+                name[0].toUpperCase(),
+                style: const TextStyle(
+                    color: Colors.white, fontWeight: FontWeight.bold),
+              ),
+            ),
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             itemBuilder: (_) => <PopupMenuEntry>[
@@ -189,7 +220,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ],
             onSelected: (v) {
-              if (v == 'logout') _signOut();
+              if (v == 'logout') _authService.signOut();
             },
           ),
         ],
@@ -197,42 +228,62 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildStats(int total, int completed) {
+  Widget _buildStats(
+      int total, int completed, int reminders, List<TodoModel> all) {
     final percent = total == 0 ? 0.0 : completed / total;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.deepPurple,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Colors.deepPurple,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(
               children: [
-                Text('$completed of $total tasks done',
-                    style:
-                        const TextStyle(color: Colors.white70, fontSize: 13)),
-                Text('${(percent * 100).round()}%',
-                    style: const TextStyle(
-                        color: Colors.white, fontWeight: FontWeight.bold)),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('$completed of $total tasks done',
+                        style: const TextStyle(
+                            color: Colors.white70, fontSize: 13)),
+                    Text('${(percent * 100).round()}%',
+                        style: const TextStyle(
+                            color: Colors.white, fontWeight: FontWeight.bold)),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    value: percent,
+                    backgroundColor: Colors.white.withOpacity(0.2),
+                    valueColor:
+                        const AlwaysStoppedAnimation<Color>(Colors.white),
+                    minHeight: 6,
+                  ),
+                ),
+                if (reminders > 0) ...[
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      const Icon(Icons.notifications_outlined,
+                          color: Colors.white70, size: 14),
+                      const SizedBox(width: 4),
+                      Text(
+                        '$reminders task${reminders > 1 ? 's' : ''} with reminders',
+                        style: const TextStyle(
+                            color: Colors.white70, fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
-            const SizedBox(height: 8),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(
-                value: percent,
-                backgroundColor: Colors.white.withOpacity(0.2),
-                valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
-                minHeight: 6,
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -263,10 +314,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   f[0].toUpperCase() + f.substring(1),
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                    color: isSelected ? Colors.white : Colors.black45,
-                  ),
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                      color: isSelected ? Colors.white : Colors.black45),
                 ),
               ),
             ),
@@ -276,42 +326,38 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildEmptyState() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.check_circle_outline,
-              size: 80, color: Colors.grey.shade300),
-          const SizedBox(height: 16),
-          const Text('No tasks yet',
-              style: TextStyle(fontSize: 18, color: Colors.black45)),
-          const SizedBox(height: 8),
-          const Text('Tap + to add your first task',
-              style: TextStyle(fontSize: 14, color: Colors.black38)),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildFilterEmptyState() {
-    return Center(
-      child: Text(
-        _filter == 'active' ? 'No active tasks!' : 'No completed tasks yet.',
-        style: const TextStyle(fontSize: 15, color: Colors.black38),
-      ),
-    );
-  }
-
-  Widget _buildClearButton(int count) {
+  Widget _buildClearRow(List<TodoModel> todos, int count) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
       child: TextButton.icon(
-        onPressed: _clearCompleted,
+        onPressed: () => _todoService.clearCompleted(widget.user.uid, todos),
         icon: const Icon(Icons.delete_sweep_outlined, color: Colors.red),
         label: Text('Clear $count completed task${count > 1 ? 's' : ''}',
             style: const TextStyle(color: Colors.red)),
       ),
     );
   }
+
+  Widget _buildEmpty() => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.check_circle_outline,
+                size: 72, color: Colors.grey.shade300),
+            const SizedBox(height: 16),
+            const Text('No tasks yet',
+                style: TextStyle(fontSize: 18, color: Colors.black45)),
+            const SizedBox(height: 8),
+            const Text('Tap + to add your first task',
+                style: TextStyle(fontSize: 14, color: Colors.black38)),
+          ],
+        ),
+      );
+
+  Widget _buildFilterEmpty() => Center(
+        child: Text(
+          _filter == 'active' ? 'No active tasks!' : 'No completed tasks yet.',
+          style: const TextStyle(fontSize: 15, color: Colors.black38),
+        ),
+      );
 }

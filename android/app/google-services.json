@@ -1,80 +1,26 @@
 {
   "project_info": {
-    "project_number": "584171821495",
-    "firebase_url": "https://todo-app-mishait-default-rtdb.asia-southeast1.firebasedatabase.app",
-    "project_id": "todo-app-mishait",
-    "storage_bucket": "todo-app-mishait.appspot.com"
+    "project_number": "164255795499",
+    "project_id": "note-app-384407",
+    "storage_bucket": "note-app-384407.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:584171821495:android:f5fadd4a6f260c483bf032",
-        "android_client_info": {
-          "package_name": "com.anksys.mishatodoapptest"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "584171821495-t3tohudi9ejdri8qqkggdee2cknbo92a.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyC4bomoiXM4KfXlv4mVzpUxwQRzZOTbaqc"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "584171821495-t3tohudi9ejdri8qqkggdee2cknbo92a.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "584171821495-6h3l30ooeq3pr900shu3uqch2el3mpej.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.example.flutterApplicationUtility"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:584171821495:android:a2b3e9d4df30f8663bf032",
+        "mobilesdk_app_id": "1:164255795499:android:71248b8cba6edcd198dd6e",
         "android_client_info": {
           "package_name": "com.example.flutter_application_utility"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "584171821495-t3tohudi9ejdri8qqkggdee2cknbo92a.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyC4bomoiXM4KfXlv4mVzpUxwQRzZOTbaqc"
+          "current_key": "AIzaSyD-lX2f33nKifCchOH5u9TbpYmW8Kr6Zmw"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "584171821495-t3tohudi9ejdri8qqkggdee2cknbo92a.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "584171821495-6h3l30ooeq3pr900shu3uqch2el3mpej.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.example.flutterApplicationUtility"
-              }
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

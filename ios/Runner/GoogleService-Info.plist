@@ -2,22 +2,18 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CLIENT_ID</key>
-	<string>584171821495-6h3l30ooeq3pr900shu3uqch2el3mpej.apps.googleusercontent.com</string>
-	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.584171821495-6h3l30ooeq3pr900shu3uqch2el3mpej</string>
 	<key>API_KEY</key>
-	<string>AIzaSyAKe2pyVL4VItN2Bo7sFSj9SQUs-tqn0A4</string>
+	<string>AIzaSyDmG0NQlbVONVg1NyNquTW8r32TnJf1SnI</string>
 	<key>GCM_SENDER_ID</key>
-	<string>584171821495</string>
+	<string>164255795499</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>com.example.flutterApplicationUtility</string>
 	<key>PROJECT_ID</key>
-	<string>todo-app-mishait</string>
+	<string>note-app-384407</string>
 	<key>STORAGE_BUCKET</key>
-	<string>todo-app-mishait.appspot.com</string>
+	<string>note-app-384407.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,8 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:584171821495:ios:5c93cd9a24674c793bf032</string>
-	<key>DATABASE_URL</key>
-	<string>https://todo-app-mishait-default-rtdb.asia-southeast1.firebasedatabase.app</string>
+	<string>1:164255795499:ios:4aee786dbb51e69998dd6e</string>
 </dict>
 </plist>

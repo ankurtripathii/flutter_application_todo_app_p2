@@ -41,56 +41,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyDw-VfEu8zodmgMa1bTtZioF54QNQdG8g4',
-    appId: '1:584171821495:web:991a373bf1e04a3a3bf032',
-    messagingSenderId: '584171821495',
-    projectId: 'todo-app-mishait',
-    authDomain: 'todo-app-mishait.firebaseapp.com',
-    databaseURL: 'https://todo-app-mishait-default-rtdb.asia-southeast1.firebasedatabase.app',
-    storageBucket: 'todo-app-mishait.appspot.com',
-    measurementId: 'G-1P21Z02TL0',
+    apiKey: 'AIzaSyA0hBrVI8lKIcuSL8g-wY8TbUvzZu9sMgQ',
+    appId: '1:164255795499:web:b3cc5d8c8246ed5f98dd6e',
+    messagingSenderId: '164255795499',
+    projectId: 'note-app-384407',
+    authDomain: 'note-app-384407.firebaseapp.com',
+    storageBucket: 'note-app-384407.firebasestorage.app',
+    measurementId: 'G-SHVQHMYHKB',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyC4bomoiXM4KfXlv4mVzpUxwQRzZOTbaqc',
-    appId: '1:584171821495:android:a2b3e9d4df30f8663bf032',
-    messagingSenderId: '584171821495',
-    projectId: 'todo-app-mishait',
-    databaseURL: 'https://todo-app-mishait-default-rtdb.asia-southeast1.firebasedatabase.app',
-    storageBucket: 'todo-app-mishait.appspot.com',
+    apiKey: 'AIzaSyD-lX2f33nKifCchOH5u9TbpYmW8Kr6Zmw',
+    appId: '1:164255795499:android:71248b8cba6edcd198dd6e',
+    messagingSenderId: '164255795499',
+    projectId: 'note-app-384407',
+    storageBucket: 'note-app-384407.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAKe2pyVL4VItN2Bo7sFSj9SQUs-tqn0A4',
-    appId: '1:584171821495:ios:5c93cd9a24674c793bf032',
-    messagingSenderId: '584171821495',
-    projectId: 'todo-app-mishait',
-    databaseURL: 'https://todo-app-mishait-default-rtdb.asia-southeast1.firebasedatabase.app',
-    storageBucket: 'todo-app-mishait.appspot.com',
-    iosClientId: '584171821495-6h3l30ooeq3pr900shu3uqch2el3mpej.apps.googleusercontent.com',
+    apiKey: 'AIzaSyDmG0NQlbVONVg1NyNquTW8r32TnJf1SnI',
+    appId: '1:164255795499:ios:4aee786dbb51e69998dd6e',
+    messagingSenderId: '164255795499',
+    projectId: 'note-app-384407',
+    storageBucket: 'note-app-384407.firebasestorage.app',
     iosBundleId: 'com.example.flutterApplicationUtility',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyAKe2pyVL4VItN2Bo7sFSj9SQUs-tqn0A4',
-    appId: '1:584171821495:ios:5c93cd9a24674c793bf032',
-    messagingSenderId: '584171821495',
-    projectId: 'todo-app-mishait',
-    databaseURL: 'https://todo-app-mishait-default-rtdb.asia-southeast1.firebasedatabase.app',
-    storageBucket: 'todo-app-mishait.appspot.com',
-    iosClientId: '584171821495-6h3l30ooeq3pr900shu3uqch2el3mpej.apps.googleusercontent.com',
+    apiKey: 'AIzaSyDmG0NQlbVONVg1NyNquTW8r32TnJf1SnI',
+    appId: '1:164255795499:ios:4aee786dbb51e69998dd6e',
+    messagingSenderId: '164255795499',
+    projectId: 'note-app-384407',
+    storageBucket: 'note-app-384407.firebasestorage.app',
     iosBundleId: 'com.example.flutterApplicationUtility',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyDw-VfEu8zodmgMa1bTtZioF54QNQdG8g4',
-    appId: '1:584171821495:web:41d9e77b4767710a3bf032',
-    messagingSenderId: '584171821495',
-    projectId: 'todo-app-mishait',
-    authDomain: 'todo-app-mishait.firebaseapp.com',
-    databaseURL: 'https://todo-app-mishait-default-rtdb.asia-southeast1.firebasedatabase.app',
-    storageBucket: 'todo-app-mishait.appspot.com',
-    measurementId: 'G-8W9QX1LWDX',
+    apiKey: 'AIzaSyA0hBrVI8lKIcuSL8g-wY8TbUvzZu9sMgQ',
+    appId: '1:164255795499:web:7ac7af620e2b707a98dd6e',
+    messagingSenderId: '164255795499',
+    projectId: 'note-app-384407',
+    authDomain: 'note-app-384407.firebaseapp.com',
+    storageBucket: 'note-app-384407.firebasestorage.app',
+    measurementId: 'G-EEKHL81Z60',
   );
 
 }

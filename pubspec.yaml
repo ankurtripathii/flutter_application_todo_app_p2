@@ -1,5 +1,5 @@
-name: todo_firebase_app
-description: A Flutter TODO App with Firebase Authentication and Firestore.
+name: todo_reminders_app
+description: TODO App with Firebase, Auth, Reminders & Push Notifications.
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -12,9 +12,14 @@ dependencies:
   firebase_core: ^4.9.0
   firebase_auth: ^6.5.1
   cloud_firestore: ^6.4.1
+  firebase_messaging: ^16.2.2
+  flutter_local_notifications: ^21.0.0
   google_sign_in: ^7.2.0
   provider: ^6.1.1
   intl: ^0.20.2
+  timezone: ^0.11.0
+  permission_handler: ^12.0.1
+  shared_preferences: ^2.5.5
 
 dev_dependencies:
   flutter_test:

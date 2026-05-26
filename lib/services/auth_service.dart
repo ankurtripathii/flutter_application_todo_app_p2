@@ -6,71 +6,55 @@ class AuthService {
   final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
 
   Stream<User?> get authStateChanges => _auth.authStateChanges();
-
   User? get currentUser => _auth.currentUser;
 
-  // Email & Password Sign Up
   Future<UserCredential> signUpWithEmail({
     required String email,
     required String password,
   }) async {
     try {
       return await _auth.createUserWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
+          email: email, password: password);
     } on FirebaseAuthException catch (e) {
       throw _handleAuthException(e);
     }
   }
 
-  // Email & Password Sign In
   Future<UserCredential> signInWithEmail({
     required String email,
     required String password,
   }) async {
     try {
       return await _auth.signInWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
+          email: email, password: password);
     } on FirebaseAuthException catch (e) {
       throw _handleAuthException(e);
     }
   }
 
-  // Google Sign In
   Future<UserCredential?> signInWithGoogle() async {
     try {
-      final GoogleSignInAccount? googleUser =
-          await _googleSignIn.authenticate();
-      if (googleUser == null) return null;
-
-      final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
+      final googleUser = await _googleSignIn.authenticate();
+      final googleAuth = await googleUser.authentication;
       final clientAuth = await googleUser.authorizationClient.authorizeScopes([
         'email',
         'profile',
       ]);
-
       final credential = GoogleAuthProvider.credential(
         accessToken: clientAuth.accessToken,
         idToken: googleAuth.idToken,
       );
-
       return await _auth.signInWithCredential(credential);
     } on FirebaseAuthException catch (e) {
       throw _handleAuthException(e);
     }
   }
 
-  // Sign Out
   Future<void> signOut() async {
     await _googleSignIn.signOut();
     await _auth.signOut();
   }
 
-  // Reset Password
   Future<void> resetPassword(String email) async {
     try {
       await _auth.sendPasswordResetEmail(email: email);
@@ -84,19 +68,15 @@ class AuthService {
       case 'user-not-found':
         return 'No account found for this email.';
       case 'wrong-password':
-        return 'Incorrect password. Please try again.';
+        return 'Incorrect password.';
       case 'email-already-in-use':
         return 'An account already exists with this email.';
       case 'weak-password':
         return 'Password must be at least 6 characters.';
       case 'invalid-email':
         return 'Please enter a valid email address.';
-      case 'too-many-requests':
-        return 'Too many attempts. Please try again later.';
-      case 'network-request-failed':
-        return 'Network error. Check your connection.';
       default:
-        return e.message ?? 'Authentication failed. Please try again.';
+        return e.message ?? 'Authentication failed.';
     }
   }
 }
