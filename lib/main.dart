@@ -11,6 +11,12 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   await NotificationService().init();
+
+  // Print FCM token for testing Push Notifications
+  final fcmToken = await NotificationService().getFCMToken();
+  debugPrint('================ FCM TOKEN ================');
+  debugPrint(fcmToken);
+  debugPrint('===========================================');
   runApp(const MyApp());
 }
 

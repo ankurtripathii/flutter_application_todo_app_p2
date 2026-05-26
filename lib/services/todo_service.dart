@@ -28,7 +28,6 @@ class TodoService {
         ? _notificationService.generateNotificationId(
             DateTime.now().millisecondsSinceEpoch.toString())
         : null;
-
     final data = {
       'title': title,
       'description': description,
@@ -40,9 +39,7 @@ class TodoService {
       'hasReminder': reminderAt != null,
       'notificationId': notificationId,
     };
-
     final docRef = await _userTodos(userId).add(data);
-
     // Schedule notification if reminder set
     if (reminderAt != null && notificationId != null) {
       await _notificationService.scheduleNotification(
@@ -67,7 +64,6 @@ class TodoService {
     if (oldNotificationId != null) {
       await _notificationService.cancelNotification(oldNotificationId);
     }
-
     int? newNotificationId;
     if (reminderAt != null) {
       newNotificationId = _notificationService.generateNotificationId(todoId);
@@ -78,7 +74,6 @@ class TodoService {
         scheduledAt: reminderAt,
       );
     }
-
     await _userTodos(userId).doc(todoId).update({
       'title': title,
       'description': description,
