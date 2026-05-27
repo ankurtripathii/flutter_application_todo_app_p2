@@ -85,5 +85,4 @@ class DefaultFirebaseOptions {
     storageBucket: 'note-app-384407.firebasestorage.app',
     measurementId: 'G-EEKHL81Z60',
   );
-
 }
